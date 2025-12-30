@@ -66,17 +66,16 @@
   },
   "scripts": {
     "serve": "node server.js",
-    "build:apk": "npm run build && npx cap sync android && cd android && gradlew assembleDebug",
-    "build:aab": "npm run build && npx cap sync android && cd android && gradlew bundleRelease",
-    "build:android": "react-scripts build && npx cap copy android",
-    "run:android": "npm run build:android && npx cap run android",
-    "start": "react-scripts start --host",
-    "build:app": "npm run build && npx cap sync android && npx cap open android",
-    "build:run": "npx cap sync android && npx cap run android",
-    "build": "react-scripts build",
+    "build:apk": "node init && npm run build && npx cap sync android && cd android && gradlew assembleDebug",
+    "build:aab": "node init && npm run build && npx cap sync android && cd android && gradlew bundleRelease",
+    "build:android": "node init && react-scripts build && npx cap copy android",
+    "run:android": "node init && npm run build:android && npx cap run android",
+    "start": "node init && react-scripts start --host",
+    "build:app": "node init && npm run build && npx cap sync android && npx cap open android",
+    "build:run": "node init && npx cap sync android && npx cap run android",
+    "build": "node init && react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject",
-    "postinstall": "npm install --legacy-peer-deps"
+    "eject": "react-scripts eject"
   },
   "eslintConfig": {
     "extends": [
